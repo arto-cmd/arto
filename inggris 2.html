@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membuat Email Validation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+
+    <form action="#">
+        <div class="input-box">
+            <input type="text" class="input" placeholder="Masukkan Email">
+
+            <i class="fas fa-envelope email-icon"></i>
+            <i class="fas fa-exclamation-circle error-icon"></i>
+            <i class="fas fa-check-circle passed-icon"></i>
+
+            <input type="submit" class="button" value="Cek">
+        </div>
+
+        <p class="text"></p>
+    </form>
+
+    <script>
+        const form = document.querySelector("form");
+        const einput = form.querySelector(".input");
+        const text = form.querySelector(".text");
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+
+            let pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            form.classList.add("error");
+            form.classList.remove("valid");
+
+            if (einput.value === "") {
+                text.innerText = "Email tidak boleh kosong";
+            }
+            else if (!einput.value.match(pattern)) {
+                text.innerText = "Silakan masukkan email yang valid";
+            }
+            else {
+                form.classList.replace("error", "valid");
+                text.innerText = "Email sudah valid";
+            }
+        });
+    </script>
+
+</body>
+</html>
